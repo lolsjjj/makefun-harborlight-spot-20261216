@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Harborlight Twins — 14 Scenes, 98 Hidden Differences, 3 Modes</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <header id="topbar">
+    <div id="brand">
+      <canvas id="keeperFace" width="54" height="54" aria-label="Old Bram the lighthouse keeper"></canvas>
+      <div>
+        <h1>Harborlight Twins</h1>
+        <p id="tagline">14 scenes &middot; 98 hidden differences &middot; 3 modes &middot; one keeper who remembers every miss</p>
+      </div>
+    </div>
+    <div id="modeSwitch" role="tablist" aria-label="Game mode">
+      <button data-mode="story" class="modeBtn on">Story</button>
+      <button data-mode="rush" class="modeBtn">Timed Rush</button>
+      <button data-mode="zen" class="modeBtn">Zen</button>
+    </div>
+  </header>
+
+  <section id="hud">
+    <div class="hudBox" id="sceneBox">
+      <span class="hudLabel">Scene</span>
+      <strong id="sceneName">1 / 14 — Dawn Harbor</strong>
+    </div>
+    <div class="hudBox big" id="counterBox">
+      <span class="hudLabel">Differences</span>
+      <strong id="counter">Found 0 / 7 &middot; 7 remain</strong>
+      <div id="pips"></div>
+    </div>
+    <div class="hudBox" id="timerBox">
+      <span class="hudLabel" id="timerLabel">Time</span>
+      <strong id="timer">0:00</strong>
+    </div>
+    <div class="hudBox" id="heartsBox">
+      <span class="hudLabel">Misses left</span>
+      <strong id="hearts">&#10084;&#10084;&#10084;</strong>
+    </div>
+    <div class="hudBox" id="comboBox">
+      <span class="hudLabel">Streak</span>
+      <strong id="combo">x0</strong>
+      <div id="comboBar"><div id="comboFill"></div></div>
+    </div>
+    <div class="hudBox" id="scoreBox">
+      <span class="hudLabel">Score</span>
+      <strong id="score">0</strong>
+    </div>
+  </section>
+
+  <main id="stage">
+    <figure class="panelWrap">
+      <figcaption>Original</figcaption>
+      <canvas id="panelLeft" width="560" height="420"></canvas>
+    </figure>
+    <figure class="panelWrap">
+      <figcaption>The Twin</figcaption>
+      <canvas id="panelRight" width="560" height="420"></canvas>
+    </figure>
+    <canvas id="lens" width="190" height="190" hidden></canvas>
+    <div id="toast" hidden></div>
+
+    <div id="overlay" hidden>
+      <div id="overlayCard">
+        <h2 id="overlayTitle">Paused</h2>
+        <p id="overlayText"></p>
+        <div id="overlayLog"></div>
+        <div id="overlayButtons"></div>
+      </div>
+    </div>
+
+    <div id="sceneSelect" hidden>
+      <h2>Choose a scene — 14 harbors, markets and rooftops</h2>
+      <p id="selectSub">Stars are kept per mode. Old Bram remembers your misses in every one.</p>
+      <div id="sceneGrid"></div>
+      <button id="closeSelect" class="toolBtn wide">Back to the hunt</button>
+    </div>
+  </main>
+
+  <section id="toolbar">
+    <button id="hintBtn" class="toolBtn">&#128161; Hint (H) &middot; <span id="hintsLeft">3</span> left</button>
+    <button id="zoomBtn" class="toolBtn">&#128269; Magnifier (Z)</button>
+    <button id="scenesBtn" class="toolBtn">&#9783; All 14 scenes</button>
+    <button id="restartBtn" class="toolBtn">&#8635; Restart scene</button>
+    <button id="pauseBtn" class="toolBtn">&#10073;&#10073; Pause (Esc)</button>
+    <button id="muteBtn" class="toolBtn">&#128266; Sound on</button>
+  </section>
+
+  <footer id="keeperBar">
+    <div id="keeperSpeech">
+      <strong>Old Bram, keeper of the light:</strong>
+      <span id="keeperLine">Two pictures, seven lies. Click either panel where they disagree.</span>
+    </div>
+    <div id="keeperLog" aria-label="The keeper's log"></div>
+  </footer>
+  <p id="keysHelp">Mouse: click a difference on either picture &middot; H hint &middot; Z magnifier &middot; Arrow keys move the crosshair, Enter marks &middot; Esc pause</p>
+  <div id="selftest" hidden></div>
+</div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>

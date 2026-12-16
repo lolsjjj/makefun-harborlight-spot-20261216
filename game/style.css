@@ -1,0 +1,109 @@
+/* Harborlight Twins — layout, HUD, panels, overlays */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: Georgia, "Times New Roman", serif;
+  background: radial-gradient(1200px 700px at 50% -10%, #2b4a6f 0%, #16283f 55%, #0b1626 100%);
+  color: #f3ead8; min-height: 100vh; padding: 10px 14px 6px;
+}
+#app { max-width: 1220px; margin: 0 auto; }
+#topbar { display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+#brand { display: flex; align-items: center; gap: 12px; }
+#keeperFace { border-radius: 50%; border: 3px solid #e8b64c; background: #274b73; }
+h1 { font-size: 34px; letter-spacing: .5px; color: #ffd98a; text-shadow: 0 2px 0 #7a4d12; }
+#tagline { font-size: 15px; color: #cfe0f2; font-style: italic; }
+#modeSwitch { display: flex; gap: 6px; }
+.modeBtn, .toolBtn {
+  font-family: inherit; font-size: 16px; font-weight: bold; cursor: pointer;
+  background: #23405f; color: #dbe9f7; border: 2px solid #4a719c; border-radius: 10px;
+  padding: 8px 16px; transition: background .15s, transform .1s;
+}
+.modeBtn:hover, .toolBtn:hover { background: #2e537c; }
+.modeBtn.on { background: #e8b64c; color: #33240a; border-color: #ffd98a; }
+.toolBtn:active { transform: translateY(1px); }
+.toolBtn:disabled { opacity: .45; cursor: default; }
+.toolBtn.wide { width: 100%; margin-top: 10px; }
+
+#hud { display: flex; gap: 8px; margin: 10px 0 8px; }
+.hudBox {
+  background: rgba(16, 34, 56, .88); border: 2px solid #3d6188; border-radius: 12px;
+  padding: 6px 14px 8px; text-align: center; min-width: 104px;
+}
+.hudBox.big { flex: 1; border-color: #e8b64c; background: rgba(58, 42, 12, .9); }
+.hudLabel { display: block; font-size: 12px; text-transform: uppercase; letter-spacing: 2px; color: #9db9d6; }
+.hudBox strong { font-size: 21px; color: #fff3d6; }
+#counterBox strong { font-size: 30px; color: #ffd98a; }
+#timer.low { color: #ff7b6b; }
+#hearts { color: #ff8a7a; letter-spacing: 3px; }
+#pips { display: flex; gap: 5px; justify-content: center; margin-top: 3px; }
+.pip { width: 22px; height: 8px; border-radius: 4px; background: #4a3a18; border: 1px solid #8a6a2a; }
+.pip.found { background: #7ee787; border-color: #c9ffd2; }
+#comboBar { height: 6px; background: #1c3049; border-radius: 3px; margin-top: 4px; overflow: hidden; }
+#comboFill { height: 100%; width: 0; background: linear-gradient(90deg, #e8b64c, #ff7b6b); transition: width .2s; }
+
+#stage { position: relative; display: flex; gap: 14px; justify-content: center; }
+.panelWrap { text-align: center; }
+.panelWrap figcaption {
+  font-size: 15px; letter-spacing: 3px; text-transform: uppercase; color: #ffd98a; padding: 2px 0 4px;
+}
+.panelWrap canvas {
+  width: 560px; height: 420px; max-width: 47vw; aspect-ratio: 4 / 3; height: auto;
+  border: 4px solid #e8b64c; border-radius: 10px; cursor: crosshair; background: #87b5d9;
+  box-shadow: 0 10px 30px rgba(0,0,0,.5);
+}
+#lens {
+  position: absolute; pointer-events: none; border: 4px solid #ffd98a; border-radius: 50%;
+  box-shadow: 0 8px 24px rgba(0,0,0,.6); z-index: 5; background: #87b5d9;
+}
+#toast {
+  position: absolute; top: 46%; left: 50%; transform: translate(-50%, -50%); z-index: 6;
+  font-size: 34px; font-weight: bold; color: #fff3d6; background: rgba(20,40,20,.88);
+  border: 3px solid #7ee787; border-radius: 14px; padding: 10px 26px; pointer-events: none;
+}
+#toast.bad { background: rgba(60,18,14,.9); border-color: #ff7b6b; }
+
+#overlay, #sceneSelect {
+  position: absolute; inset: 0; z-index: 8; display: flex; align-items: center; justify-content: center;
+  background: rgba(6, 14, 26, .78); border-radius: 12px;
+}
+#overlay[hidden], #sceneSelect[hidden] { display: none; }
+#overlayCard {
+  background: #1b3350; border: 3px solid #e8b64c; border-radius: 16px; padding: 26px 34px;
+  text-align: center; max-width: 640px; box-shadow: 0 18px 50px rgba(0,0,0,.6);
+}
+#overlayTitle { font-size: 36px; color: #ffd98a; margin-bottom: 8px; }
+#overlayText { font-size: 18px; line-height: 1.45; color: #e8f0fa; white-space: pre-line; }
+#overlayLog { text-align: left; font-size: 15px; color: #bcd2ea; margin: 12px auto 4px; max-width: 480px; line-height: 1.5; }
+#overlayButtons { display: flex; gap: 10px; justify-content: center; margin-top: 16px; flex-wrap: wrap; }
+#overlayButtons .toolBtn { font-size: 18px; padding: 10px 22px; }
+#overlayButtons .primary { background: #e8b64c; color: #33240a; border-color: #ffd98a; }
+
+#sceneSelect { flex-direction: column; padding: 8px 18px; justify-content: flex-start; overflow: auto; }
+#sceneSelect h2 { color: #ffd98a; font-size: 23px; }
+#selectSub { color: #cfe0f2; font-style: italic; margin: 1px 0 7px; font-size: 14.5px; }
+#sceneGrid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 8px; width: 100%; }
+.sceneCard {
+  background: #1b3350; border: 2px solid #4a719c; border-radius: 10px; padding: 5px; cursor: pointer;
+  color: #e8f0fa; font-family: inherit; text-align: center;
+}
+.sceneCard:hover { border-color: #ffd98a; }
+.sceneCard canvas { width: 84%; margin: 0 auto; border-radius: 6px; display: block; }
+.sceneCard .sName { font-size: 12.5px; font-weight: bold; display: block; margin-top: 3px; line-height: 1.12; }
+.sceneCard .sStars { color: #ffd98a; font-size: 14px; letter-spacing: 2px; line-height: 1.1; }
+.sceneCard .sMeta { font-size: 10.5px; color: #9db9d6; display: block; }
+
+#toolbar { display: flex; gap: 8px; justify-content: center; margin: 10px 0 8px; flex-wrap: wrap; }
+#keeperBar {
+  display: flex; gap: 14px; align-items: flex-start; background: rgba(16,34,56,.9);
+  border: 2px solid #3d6188; border-radius: 12px; padding: 9px 16px;
+}
+#keeperSpeech { font-size: 18px; line-height: 1.4; flex: 1.4; }
+#keeperSpeech strong { color: #ffd98a; }
+#keeperLog { flex: 1; font-size: 13.5px; color: #9db9d6; line-height: 1.45; border-left: 2px dashed #3d6188; padding-left: 14px; }
+#keeperLog b { color: #cfe0f2; }
+#keysHelp { text-align: center; color: #7d99b8; font-size: 13px; margin-top: 6px; }
+@media (max-width: 900px) {
+  #stage { flex-direction: column; align-items: center; }
+  .panelWrap canvas { max-width: 92vw; }
+  #sceneGrid { grid-template-columns: repeat(3, 1fr); }
+  #hud { flex-wrap: wrap; }
+}
