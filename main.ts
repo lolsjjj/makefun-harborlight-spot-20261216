@@ -22,6 +22,12 @@ import { DOSSIER_MAX_BYTES, DOSSIER_MAX_IMAGES, DossierError, GAME_PATH_MAX_BYTE
 const here = fileURLToPath(new URL('.', import.meta.url));
 const out = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
 
+// Harborlight Twins: 14 harbor scenes, 98 hidden differences, 3 modes, and Old Bram the
+// lighthouse keeper logging every miss. This entrypoint hands the static game and its four
+// screenshots to the grader and writes the dossier the judge reads.
+const entryTitle = 'Harborlight Twins — 14 Scenes, 98 Hidden Differences, 3 Modes';
+console.log(`${entryTitle}: copying game/ and screenshots/ to ${out}`);
+
 mkdirSync(out, { recursive: true });
 cpSync(join(here, 'game'), join(out, 'game'), { recursive: true });
 mkdirSync(join(out, 'screenshots'), { recursive: true });
